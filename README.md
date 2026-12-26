@@ -19,15 +19,15 @@ An ordinary, lossless, everyday birefringent medium (e.g., a varactor-loaded 2.4
 | **1. $N$-phase discrete-rotation singular limit** | $g_\infty(\rho) = \pi\sinh\!\left(\tfrac{1}{2}\ln\rho\right)$, $Q_N = \dfrac{N}{\sqrt{\rho}-1/\sqrt{\rho}}$ | `g_4096 / g_inf = 1.000000`; `sinc(t_ramp/τ)` roll-off; FDTD `+31.82 dB` vs smooth `-0.27 dB` |
 | **2. Rational stealth harmonics** | $\rho = p/q,\; m \equiv 0 \pmod{p+q} \Rightarrow g_m = 0$ | Exact `T = 1.00×, R = 0.00×`; FDTD `+0.01 dB, 0.0%` Y-pol |
 | **3. $\mathrm{Sp}(2d,\mathbb{R})$ temporal-Fresnel sum rule** | $\lim\limits_{K\to\infty}\frac{1}{K}\!\int_0^K \sum_i \lambda_i(k)\,dk = \frac{1}{L}\!\sum_j \ln\left\lvert\det\frac{I+N_j^{-1}N_{j+1}}{2}\right\rvert$ | Verified on `Sp(4,ℝ)`, `Sp(6,ℝ)`, 13 sequences, lossy `−2γ`, complex plane `1.59e-10` |
-| **4. Golay–$\Sigma$ Krein-locking universality** | RS locks **`47.7%`** vs Random **`0.8%`** (`59×` contrast!) | Blind test confirmed on `Golay-10` (`40–60×`); FDTD `RS-128` beats `RND-128` by `+8.11 dB` |
-| **5. Universal all-$q$ photonic Kramers law** | $\operatorname{tr}M_{q,p}(\theta_0)=2\cos\!\bigl(q\theta_0+\tfrac{\pi p(q-1)}{2}\bigr)\operatorname{tr}(A_0^q)$ | Exact proof; FDTD `q=3`: `7.06 dB → 0.01 dB` at $\theta_0=\pi/6$ |
-| **6. Avila–Herman skew-shift pinning** | $\lambda_1(k)\ge\max(0,\ln\lvert e_1(A_0)\rvert)$; $\rho=\frac{m+2}{m}$ stable | `ln|e₁(A₀)|=0.171916` matches `φ,√2,e` to 6 digits |
+| **4. Golay–Σ Krein-locking universality** | RS locks **`47.7%`** vs Random **`0.8%`** (`59×` contrast!) | Blind test confirmed on `Golay-10` (`40–60×`); FDTD `RS-128` beats `RND-128` by `+8.11 dB` |
+| **5. Universal all-q photonic Kramers law** | $\mathrm{tr}M_{q,p}(\theta_0)=2\cos\!\bigl(q\theta_0+\tfrac{\pi p(q-1)}{2}\bigr)\mathrm{tr}(A_0^q)$ | Exact proof; FDTD `q=3`: `7.06 dB → 0.01 dB` at $\theta_0=\pi/6$ |
+| **6. Avila–Herman skew-shift pinning** | $\lambda_1(k)\ge\max(0,\ln\lvert e_1(A_0)\rvert)$; $\rho=\frac{m+2}{m}$ stable | `ln abs(e₁(A₀)) = 0.171916` matches `φ,√2,e` to 6 digits |
 
 ---
 
 ## Exact Maxwell Formulation (Zero Approximation)
 
-For a plane wave propagating along $\hat{z}$ in a lossless, spatially uniform anisotropic medium with inverse permittivity tensor $\boldsymbol{\eta}(t) = \mathbf{R}(\theta(t))\operatorname{diag}(n_o^{-2}, n_e^{-2})\mathbf{R}(-\theta(t))$ (in units $c = 1$), the electric displacement $\mathbf{D} = (D_x, D_y)$ and $\mathbf{V} = \dot{\mathbf{D}} = i k (\hat{z} \times \mathbf{B})$ are strictly continuous across every instantaneous switching boundary:
+For a plane wave propagating along $\hat{z}$ in a lossless, spatially uniform anisotropic medium with inverse permittivity tensor $\boldsymbol{\eta}(t) = \mathbf{R}(\theta(t))\mathrm{diag}(n_o^{-2}, n_e^{-2})\mathbf{R}(-\theta(t))$ (in units $c = 1$), the electric displacement $\mathbf{D} = (D_x, D_y)$ and $\mathbf{V} = \dot{\mathbf{D}} = i k (\hat{z} \times \mathbf{B})$ are strictly continuous across every instantaneous switching boundary:
 
 $$\ddot{\mathbf{D}}(t) + k^2 \boldsymbol{\eta}(t) \mathbf{D}(t) = 0$$
 
@@ -42,7 +42,7 @@ Every constant-axis slice $(\tau, \theta)$ propagates via an exact closed-form $
 Smooth continuous rotation of the optical axis ($\theta(t) = \Omega t$) yields **zero** high-frequency amplification (`0.00 dB`). Switching through **$N$ discrete phase angles** $\delta = \pi/N$ every $\tau = T/N$ creates a singular limit at the sum-frequency resonance $(\omega_o + \omega_e)\tau = 2\pi m$:
 
 - **Exact characteristic invariants of $Q = R(-\delta)P(\tau, 0)$** (verified to `7.11e-15` in pure Python):
-  $$a = \operatorname{tr}(Q) = 4\cos\delta\cos\alpha, \qquad \Delta = a^2 - 4b + 8 = -16\sinh^2\!\left(\tfrac{1}{2}\ln\rho\right)\sin^2\delta\sin^2\alpha \le 0$$
+  $$a = \mathrm{tr}(Q) = 4\cos\delta\cos\alpha, \qquad \Delta = a^2 - 4b + 8 = -16\sinh^2\!\left(\tfrac{1}{2}\ln\rho\right)\sin^2\delta\sin^2\alpha \le 0$$
 - **Non-vanishing peak gain per full rotation $T$ as $N \to \infty$:**
   $$g_\infty(\rho) = \pi\sinh\!\left(\tfrac{1}{2}\ln\rho\right) = \frac{\pi}{2}\left(\sqrt{\rho} - \frac{1}{\sqrt{\rho}}\right)$$
   (e.g., $\rho = 2.00 \Rightarrow +9.65\text{ dB/rot}$, $\rho = 1.50 \Rightarrow +5.57\text{ dB/rot}$, everyday 5CB liquid crystal $\rho = 1.118 \Rightarrow +1.52\text{ dB/rot}$).
@@ -50,7 +50,7 @@ Smooth continuous rotation of the optical axis ($\theta(t) = \Omega t$) yields *
   $$\Delta k_\infty(\rho) = 2 n_H g_\infty(\rho) \quad \left(n_H = \tfrac{2n_on_e}{n_o+n_e}\right), \qquad Q_N = \frac{N}{\sqrt{\rho} - 1/\sqrt{\rho}}$$
 - **Rational-index stealth selection rule:** For $\rho = p/q$, every harmonic $m \equiv 0 \pmod{p+q}$ yields $\sin\alpha = 0$ and vanishes identically (`T = 1.00×, R = 0.00×`, zero polarization rotation).
 - **Real-world robustness (`N=8, ρ=2.0`):**
-  - Finite rise-time roll-off follows $\operatorname{sinc}(t_{\text{ramp}}/\tau)$: `10%` ramp retains **`98.1%` (`8.96 dB/rot`)**, `20%` retains **`93.1%`**, `50%` retains **`63.3%`**, collapsing to **`0.00 dB`** at `100%` (smooth rotation).
+  - Finite rise-time roll-off follows $\mathrm{sinc}(t_{\text{ramp}}/\tau)$: `10%` ramp retains **`98.1%` (`8.96 dB/rot`)**, `20%` retains **`93.1%`**, `50%` retains **`63.3%`**, collapsing to **`0.00 dB`** at `100%` (smooth rotation).
   - Jitter (`20,000` slices): `±2%` timing + `±2°` angle keeps **`9.08 dB/rot`**; even `±5%` + `±5°` keeps **`8.75 dB/rot`**.
   - Ohmic loss threshold: `tan δ_crit = 0.0837` (`4.2×` above FR-4 PCB `~0.02`, `31×` above Rogers RO4003C `~0.0027`).
 
@@ -72,7 +72,7 @@ For pure optical-axis rotation with jump angles $\delta_j$ and ratio $\rho = n_e
 
 ---
 
-### 3. The Golay–$\Sigma$ Krein-Locking Universality Class
+### 3. The Golay–Σ Krein-Locking Universality Class
 
 Although **Rudin–Shapiro** shares the exact same conserved Fresnel budget and has a flat white-noise-like Fourier spectrum, it separates sharply from random coin flips:
 - **Rudin–Shapiro:** **`47.7%`** Krein-locked ($\lambda_1 = \lambda_2 > 0$), `35.5%` split (at `x=1.125`, `262,144` steps: `λ₁ = λ₂ = 0.03399, gap = 0.00000`).
@@ -85,13 +85,13 @@ Although **Rudin–Shapiro** shares the exact same conserved Fresnel budget and 
 
 ---
 
-### 4. Universal All-$q$ Classical Photonic Kramers Degeneracy (PROVEN)
+### 4. Universal All-q Classical Photonic Kramers Degeneracy (PROVEN)
 
 For the quadratic-phase chirped crystal $M_{q,p}(\theta_0) = \prod_{j=0}^{q-1} R\!\left(\theta_0 + \frac{\pi p j}{q}\right) P(k)$ with **coprime** $(p, q)$ and **odd** $p$, working in the circular basis $(L, R)$ yields an **exact geometric-series ratio** $\omega = -e^{-i\pi p \Sigma(s)/q}$ (independent of the cyclic shift step $r$, with $\omega^q = 1, \omega \ne 1$) that cancels **every** non-constant word orbit identically—even for **arbitrary** $N\times N$ blocks $A_0, A_1 \in \mathbb{C}^{N\times N}$:
 
-$$\operatorname{tr}\!\bigl(M_{q,p}(\theta_0)\bigr) \;=\; 2 \cos\!\left(q\theta_0 + \frac{\pi p(q-1)}{2}\right) \operatorname{tr}(A_0^q)$$
+$$\mathrm{tr}\!\bigl(M_{q,p}(\theta_0)\bigr) \;=\; 2 \cos\!\left(q\theta_0 + \frac{\pi p(q-1)}{2}\right) \mathrm{tr}(A_0^q)$$
 
-Setting $q\theta_0 + \frac{\pi p(q-1)}{2} \equiv \frac{\pi}{2} \pmod{\pi}$—namely **$\theta_0 = 0$ for every even $q = 2m$**, and **$\theta_0 = \frac{\pi}{2q}$ for every odd $q = 2m+1$**—forces $\operatorname{tr}(M_{q,p}) \equiv 0$, an even symplectic characteristic polynomial $p(\lambda) = \lambda^4 + b\lambda^2 + 1$, and **exact degeneracy $|\lambda_1(k)| \equiv |\lambda_2(k)|$ across all $k, \rho, \tau$** (verified to `< 2.2e-15` for all $q = 2..16$).
+Setting $q\theta_0 + \frac{\pi p(q-1)}{2} \equiv \frac{\pi}{2} \pmod{\pi}$—namely **$\theta_0 = 0$ for every even $q = 2m$**, and **$\theta_0 = \frac{\pi}{2q}$ for every odd $q = 2m+1$**—forces $\mathrm{tr}(M_{q,p}) \equiv 0$, an even symplectic characteristic polynomial $p(\lambda) = \lambda^4 + b\lambda^2 + 1$, and **exact degeneracy $|\lambda_1(k)| \equiv |\lambda_2(k)|$ across all $k, \rho, \tau$** (verified to `< 2.2e-15` for all $q = 2..16$).
 
 - **Full-wave FDTD smoking gun (`fdtd_allq_and_lorentz.rs`):**
   - Odd `q = 3` (`k = 4.3`, 10 periods): $\theta_0 = 0 \Rightarrow$ **`|gain(H) − gain(V)| = 7.06 dB`**; shift to $\theta_0 = \pi/6 \Rightarrow$ **`0.01 dB`** (`+15.61 vs +15.60 dB`)!
@@ -125,6 +125,9 @@ python verify_all_laws.py
 # Regenerate all 4 SVG figures from included CSV datasets
 python generate_figures.py
 
+# Decompress the large 2-slice phase dataset if needed (26.24 MB raw / 7.14 MB gzipped)
+# gzip -dk data/phase_2slice_rho2.csv.gz
+
 # Re-run independent full-wave Yee-grid FDTD verifications (Rust release mode)
 cargo run --release --bin fdtd_vector_slab
 cargo run --release --bin fdtd_rs_and_kramers
@@ -142,8 +145,8 @@ cargo run --release --bin chirp_even_odd_law
 
 1. **Formal proof of the half-plane zero-free step** in the $\mathrm{Sp}(2d,\mathbb{R})$ temporal-Fresnel sum rule (promoting our `1.59e-10` numerical verification to a complete analytic theorem).
 2. **Closed-form theory of the subcritical/free branch $\lambda_2(k)$** in the skew-shift Avila–Herman split phase (why $\lambda_2$ depends on the irrational slope $\alpha$ while $\lambda_1 = \ln|e_1(A_0)|$ is strictly $\alpha$-independent).
-3. **Full Jury stability proof** that $\rho = \frac{m+2}{m}$ ($m \ge 1$) satisfies $1 + \det(A_0) - |\operatorname{tr}(A_0)| \ge 0$ in addition to our proved $\det(A_0) \le 1$.
-4. **Hardware realization:** Demonstrating the `N=8` discrete rotating-axis amplifier, `m=3` stealth harmonic, and $\theta_0 = \pi/(2q)$ odd-$q$ Kramers lock in a 2.4 / 5.8 GHz varactor-switched PCB metasurface or acoustic metamaterial.
+3. **Full Jury stability proof** that $\rho = \frac{m+2}{m}$ ($m \ge 1$) satisfies $1 + \det(A_0) - |\mathrm{tr}(A_0)| \ge 0$ in addition to our proved $\det(A_0) \le 1$.
+4. **Hardware realization:** Demonstrating the `N=8` discrete rotating-axis amplifier, `m=3` stealth harmonic, and $\theta_0 = \pi/(2q)$ odd-q Kramers lock in a 2.4 / 5.8 GHz varactor-switched PCB metasurface or acoustic metamaterial.
 
 ## Citation & License
 
